@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaAssist</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"></head><body>
+<nav class="navbar bg-primary navbar-dark"><div class="container"><span class="navbar-brand">PharmaAssist · Adherence &amp; Formulary</span></div></nav>
+<main class="container py-3">
+<div class="alert alert-warning py-1">Demo data is fictional, including costs and coverage. Not medical advice.</div>
+<div id="msg" class="alert alert-info d-none"></div>
+<div class="row g-2" id="cards"></div>
+<div class="row mt-3"><div class="col-md-6"><canvas id="pie"></canvas></div><div class="col-md-6"><canvas id="bar"></canvas></div></div>
+<h5 class="mt-4">Patients</h5><div id="patients" class="table-responsive"></div>
+<select id="patient" class="form-select my-2"></select>
+<select id="period" class="form-select mb-2"><option>daily</option><option>weekly</option><option>monthly</option></select>
+<button class="btn btn-outline-primary btn-sm" onclick="print()">Print report</button>
+<canvas id="trend"></canvas><p id="risk"></p><div id="history" class="table-responsive scroll"></div>
+<h5 class="mt-4">Add patient / schedule</h5>
+<form id="pform" class="input-group mb-2"><input name="name" class="form-control" placeholder="Patient name" required><button class="btn btn-primary">Add patient</button></form>
+<form id="sform" class="row g-2">
+<div class="col-md-3"><input name="medicine" class="form-control" placeholder="Medicine" required></div>
+<div class="col-md-2"><input name="dose" class="form-control" placeholder="Prescribed dose" required></div>
+<div class="col-md-2"><input name="times" class="form-control" placeholder="08:00,20:00" required></div>
+<div class="col-md-2"><input name="units_per_dose" type="number" step="any" min="0.1" class="form-control" placeholder="Units/dose" required></div>
+<div class="col-md-2"><input name="on_hand" type="number" step="any" min="0" class="form-control" placeholder="On hand" required></div>
+<div class="col-md-1"><button class="btn btn-primary">Save</button></div></form>
+<h5 class="mt-4">Reminders</h5><ul id="reminders" class="list-group scroll"></ul>
+<details><summary>Reminder history</summary><div id="rhistory" class="scroll"></div></details>
+<h5 class="mt-4">Refill planning calendar</h5><div id="refills" class="table-responsive"></div>
+<h5 class="mt-4">Formulary (sample)</h5>
+<input id="q" class="form-control" placeholder="Search medicine or category">
+<div id="meds" class="table-responsive"></div><button id="cmp" class="btn btn-primary btn-sm">Compare selected</button>
+<div id="compare" class="table-responsive"></div><div id="freport" class="table-responsive mt-2"></div>
+<h5 class="mt-4">Pharmacist review (prior authorisation)</h5>
+<div class="input-group mb-2"><select id="pamed" class="form-select"></select><button id="pareq" class="btn btn-secondary">Request for selected patient</button></div>
+<input id="reviewer" class="form-control mb-2" placeholder="Reviewer name"><div id="auth" class="table-responsive"></div>
+<h5 class="mt-4">Assistant</h5>
+<form id="aform" class="input-group"><input name="question" class="form-control" placeholder="e.g. When is my refill?" required><button class="btn btn-primary">Ask</button></form>
+<p id="answer" class="mt-2"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>
