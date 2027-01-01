@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+# only for running the tests
+pytest>=8,<10
+playwright>=1.45

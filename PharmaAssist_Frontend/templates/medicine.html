@@ -1,0 +1,6 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<p><a href="{{ url_for('frontend.medicines') }}"><i class="bi bi-arrow-left"></i> All medicines</a></p>
+<div id="summary"></div>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Stock batches</h2></div><div id="batches"></div></section>
+{% endblock %}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · PharmaAssist</title>
+  <link rel="icon" href="{{ url_for('frontend.static', filename='images/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('frontend.static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('frontend.static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('frontend.static', filename='css/app.css') }}">
+</head>
+<body data-page="{{ page }}" data-mode="{{ 'demo' if demo else 'live' }}"
+      data-base="{{ url_for('frontend.home').rstrip('/') }}">
+  {% block body %}{% endblock %}
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite"></div>
+  {% for file in ['vendor/bootstrap/bootstrap.bundle.min.js', 'vendor/chartjs/chart.umd.min.js',
+                  'js/data/sample-data.js', 'js/data/demo-backend.js', 'js/api.js', 'js/core.js', 'js/forms.js'] %}
+  <script src="{{ url_for('frontend.static', filename=file) }}"></script>
+  {% endfor %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

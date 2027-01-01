@@ -1,0 +1,10 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Display preferences</h2></div><div class="card-body">
+  <form id="prefsForm" class="row g-2 align-items-end"><div class="field col-sm-4"><label class="form-label" for="pageSize">Rows per table page</label><select class="form-select" id="pageSize" name="pageSize"><option>10</option><option>25</option><option>50</option></select></div>
+  <div class="col-auto"><button class="btn btn-primary" type="submit">Save preferences</button></div></form>
+  <p class="form-text mb-0 mt-2">Saved in this browser only.</p>
+</div></section>
+<section class="card mb-3 d-none" id="userAdmin"><div class="card-head"><h2 class="card-title">User roles</h2></div><div id="users"></div></section>
+<section class="card"><div class="card-head"><h2 class="card-title">Connection</h2></div><div class="card-body" id="connection"></div></section>
+{% endblock %}

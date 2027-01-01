@@ -1,0 +1,24 @@
+{% set groups = [
+  ('Overview', [('home','dashboard','speedometer2','Dashboard')]),
+  ('Care', [('patients','patients','people','Patients'), ('medicines','medicines','capsule','Medicines'),
+            ('scanner','scanner','upc-scan','Scanner'), ('adherence','adherence','heart-pulse','Adherence')]),
+  ('Pharmacy', [('inventory','inventory','box-seam','Inventory'), ('formulary','formulary','journal-medical','Formulary'),
+                ('refills','refills','arrow-repeat','Refill planner')]),
+  ('Account', [('reports','reports','file-earmark-bar-graph','Reports'), ('notifications','notifications','bell','Notifications'),
+               ('settings','settings','gear','Settings'), ('profile','profile','person-circle','Profile')])] %}
+<nav class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Main navigation">
+  <a class="brand" href="{{ url_for('frontend.home') }}">
+    <img src="{{ url_for('frontend.static', filename='images/logo.svg') }}" alt="" width="34" height="34">
+    <span>PharmaAssist<small>Formulary &amp; adherence</small></span>
+  </a>
+  <div class="nav-scroll">
+    {% for heading, links in groups %}
+      <p class="nav-heading">{{ heading }}</p>
+      {% for endpoint, key, icon, label in links %}
+      {% set active = page == key or (page == 'patient' and key == 'patients') or (page == 'medicine' and key == 'medicines') %}
+      <a class="side-link {{ 'active' if active }}" {% if active %}aria-current="page"{% endif %}
+         href="{{ url_for('frontend.' ~ endpoint) }}"><i class="bi bi-{{ icon }}"></i>{{ label }}</a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</nav>

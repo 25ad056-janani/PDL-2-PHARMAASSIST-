@@ -1,0 +1,14 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<p><a href="{{ url_for('frontend.patients') }}"><i class="bi bi-arrow-left"></i> All patients</a></p>
+<div id="summary"></div>
+<ul class="nav nav-pills mb-3" role="tablist">
+  {% for id, label in [('rx','Prescriptions'), ('refill','Refill history'), ('adh','Adherence'), ('pa','Prior authorisations'), ('rev','Pharmacist reviews')] %}
+  <li class="nav-item" role="presentation"><button class="nav-link {{ 'active' if loop.first }}" data-bs-toggle="pill" data-bs-target="#tab-{{ id }}" type="button" role="tab">{{ label }}</button></li>
+  {% endfor %}
+</ul>
+<div class="tab-content">
+  <div class="tab-pane show active" id="tab-rx"><section class="card"><div class="card-head"><h2 class="card-title">Prescriptions</h2><button class="btn btn-primary btn-sm" id="addRx" type="button">Add prescription</button></div><div id="rx"></div></section></div>
+  {% for id in ['refill','adh','pa','rev'] %}<div class="tab-pane" id="tab-{{ id }}"><section class="card" id="{{ id }}"></section></div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "components/base.html" %}
+{% block body %}
+<div class="auth">
+  <section class="auth-aside">
+    <img src="{{ url_for('frontend.static', filename='images/logo.svg') }}" alt="" width="48" height="48">
+    <h2>PharmaAssist</h2>
+    <p>Pharmacy formulary optimisation and adherence assistant.</p>
+    <ul>
+      <li><i class="bi bi-check2-circle"></i> Patient and prescription records</li>
+      <li><i class="bi bi-check2-circle"></i> Stock, expiry and refill alerts</li>
+      <li><i class="bi bi-check2-circle"></i> Adherence tracking and reports</li>
+    </ul>
+    <small>College project. Use fictional data only.</small>
+  </section>
+  <main class="auth-main"><div class="auth-card">
+    <div id="pageAlert"></div>
+    {% block content %}{% endblock %}
+    {% if demo %}<p class="mode-note mt-4"><i class="bi bi-flask"></i> Demo mode. Sign in with <b>demo@pharmaassist.test</b> / <b>Demo1234</b>.</p>{% endif %}
+  </div></main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('frontend.static', filename='js/pages/auth.js') }}"></script>{% endblock %}

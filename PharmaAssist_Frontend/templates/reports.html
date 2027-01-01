@@ -1,0 +1,9 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<section class="card mb-3"><div class="card-body"><form id="reportForm" class="row g-2 align-items-end">
+  <div class="field col-sm-4"><label class="form-label" for="kind">Report</label><select class="form-select" id="kind" name="kind"><option value="patients">Patients</option><option value="medicines">Medicines</option><option value="adherence">Adherence</option><option value="inventory">Inventory</option></select></div>
+  <div class="field col-sm-4" id="patientField"><label class="form-label" for="patient">Patient</label><select class="form-select" id="patient" name="patient_id"></select></div>
+  <div class="col-auto"><button class="btn btn-primary" type="submit" disabled>Preview</button></div>
+</form></div></section>
+<section class="card"><div class="card-head"><h2 class="card-title" id="reportTitle">Report</h2><div class="d-flex gap-2 no-print"><button class="btn btn-sm btn-outline-primary" id="csv" type="button"><i class="bi bi-filetype-csv"></i> Download CSV</button><button class="btn btn-sm btn-outline-primary" id="pdf" type="button"></button></div></div><div id="table"></div></section>
+{% endblock %}

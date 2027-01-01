@@ -1,0 +1,16 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<div class="mode-note mb-3">Plan coverage, tiers and copays are <b>sample data</b>: the backend has no formulary endpoint yet. Unit prices come from the medicine list.</div>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Coverage search</h2><span id="tag"></span></div><div id="table"></div></section>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Compare medicines</h2></div><div class="card-body">
+  <form id="compareForm" class="row g-2 align-items-end">
+    <div class="field col-sm"><label class="form-label" for="a">First medicine *</label><select class="form-select" id="a" name="a" required></select></div>
+    <div class="field col-sm"><label class="form-label" for="b">Second medicine *</label><select class="form-select" id="b" name="b" required></select></div>
+    <div class="field col-sm-2"><label class="form-label" for="units">Units a month *</label><input class="form-control" id="units" name="units" type="number" min="1" max="1000" value="30" required></div>
+    <div class="field col-sm-2"><label class="form-label" for="plan">Plan</label><select class="form-select" id="plan" name="plan"></select></div>
+    <div class="col-auto"><button class="btn btn-primary" type="submit" disabled>Compare</button></div>
+  </form>
+  <div id="comparison" class="mt-3"></div>
+  <div class="chart-box mt-3 d-none" id="costBox"><canvas id="costChart" role="img" aria-label="Monthly cost comparison"></canvas></div>
+</div></section>
+{% endblock %}

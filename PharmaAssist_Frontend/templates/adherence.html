@@ -1,0 +1,11 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<section class="card mb-3"><div class="card-body d-flex flex-wrap gap-2 align-items-center"><label for="patient" class="fw-semibold">Patient</label><select id="patient" class="form-select w-auto"></select></div></section>
+<div class="stats" id="stats"></div>
+<div class="row g-3 mb-3">
+<div class="col-xl-8"><section class="card h-100"><div class="card-head"><h2 class="card-title">Doses taken and missed by day</h2></div><div class="card-body"><div class="chart-box"><canvas id="doseChart" role="img" aria-label="Doses taken and missed by day"></canvas></div></div></section></div>
+<div class="col-xl-4"><section class="card h-100"><div class="card-head"><h2 class="card-title">Share of scheduled doses</h2></div><div class="card-body"><div class="chart-box"><canvas id="shareChart" role="img" aria-label="Share of scheduled doses"></canvas></div></div></section></div>
+</div>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Recorded history</h2></div><div id="history"></div></section>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Dose status log (taken, delayed, missed)</h2><div class="d-flex gap-2 align-items-center flex-wrap"><span id="doseTag"></span><button class="btn btn-primary btn-sm" id="logDose" type="button" disabled>Log a dose</button></div></div><div id="doses"></div></section>
+{% endblock %}

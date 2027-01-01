@@ -1,0 +1,13 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<div class="stats" id="stats"></div><div class="row g-3 mb-3">
+<div class="col-12"><section class="card h-100"><div class="card-head"><h2 class="card-title">Units in stock against reorder level</h2></div><div class="card-body"><div class="chart-box"><canvas id="stockChart" role="img" aria-label="Units in stock against reorder level"></canvas></div></div></section></div>
+</div>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Batches</h2><div class="d-flex gap-2 align-items-center flex-wrap"><span id="moveTag"></span><button class="btn btn-primary btn-sm" id="stockIn" type="button" disabled>Stock in</button><button class="btn btn-outline-primary btn-sm" id="stockOut" type="button" disabled>Stock out</button></div></div><div id="table"></div></section>
+<div class="row g-3"><div class="col-lg-6">
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Expiry alerts</h2></div><div id="expiry"></div></section>
+</div><div class="col-lg-6">
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Low-stock alerts</h2></div><div id="low"></div></section>
+</div></div>
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Stock movements</h2></div><div id="moves"></div></section>
+{% endblock %}

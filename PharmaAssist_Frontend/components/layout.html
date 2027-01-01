@@ -1,0 +1,14 @@
+{% extends "components/base.html" %}
+{% block body %}
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+{% include "components/sidebar.html" %}
+<div class="shell">
+  {% include "components/topbar.html" %}
+  <main id="main" tabindex="-1">
+    {% if demo %}<div class="mode-note"><i class="bi bi-flask"></i> Demo mode: everything shown is fictional sample data kept in this browser tab.</div>{% endif %}
+    <div id="pageAlert"></div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('frontend.static', filename='js/pages/' ~ page ~ '.js') }}"></script>{% endblock %}

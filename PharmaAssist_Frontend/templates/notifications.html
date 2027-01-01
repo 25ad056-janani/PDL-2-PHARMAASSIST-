@@ -1,0 +1,4 @@
+{% extends "components/layout.html" %}
+{% block content %}
+<section class="card mb-3"><div class="card-head"><h2 class="card-title">Notifications</h2><div class="d-flex gap-2 flex-wrap"><select class="form-select form-select-sm w-auto" id="view" aria-label="Show"><option value="all">All</option><option value="unread">Unread</option><option value="history">History (includes deleted)</option></select><button class="btn btn-sm btn-outline-primary" id="readAll" type="button">Mark all read</button><button class="btn btn-sm btn-primary" id="add" type="button">New notification</button></div></div><div id="list"></div></section>
+{% endblock %}
